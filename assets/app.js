@@ -4004,6 +4004,72 @@
     const topic = getAllBridgeTopics().find(t => t.id === bridgeTopicId);
     if (topic?.shineCase) openBrief(topic.shineCase.key, topic.shineCase.room);
   });
+  el('mobile-tree-toggle')?.addEventListener('click', () => {
+    const card = document.querySelector('.study-sidebar-card');
+    if (!card) return;
+    const nextOpen = card.dataset.mobileOpen !== 'true';
+    card.dataset.mobileOpen = String(nextOpen);
+    const btn = el('mobile-tree-toggle');
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(nextOpen));
+      btn.textContent = nextOpen ? '목차 접기 ▴' : '목차 펼치기 ▾';
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (currentScreen !== 'bridge' || bridgeViewMode !== 'study') return;
+    if (document.body.classList.contains('is-modal-open')) return;
+    if (el('bridge-card-active')?.hidden) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const active = document.activeElement;
+    const tag = active?.tagName || '';
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || active?.isContentEditable) return;
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      const prevBtn = studyStep === 'clue' ? el('clue-prev') : el('bridge-prev');
+      if (prevBtn && !prevBtn.disabled) prevBtn.click();
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      const nextBtn = studyStep === 'clue' ? el('clue-next') : el('bridge-next');
+      if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      return;
+    }
+    if (event.code === 'Space' || event.key === ' ') {
+      if (['A', 'SUMMARY'].includes(tag) || active?.classList?.contains('bridge-option')) return;
+      event.preventDefault();
+      if (studyStep === 'note') {
+        el('study-blank-toggle')?.click();
+      } else if (studyStep === 'clue') {
+        if (!clueRevealed) el('clue-reveal-btn')?.click();
+        else {
+          clueRevealed = false;
+          renderClueFlashcard();
+        }
+      } else if (studyStep === 'check') {
+        const revBtn = el('bridge-reveal-btn');
+        if (revBtn && !revBtn.hidden) revBtn.click();
+      }
+      return;
+    }
+    if (event.key === '1' || event.key === '2' || event.key === '3') {
+      const rateMap = { '1': 'known', '2': 'fuzzy', '3': 'review' };
+      const rate = rateMap[event.key];
+      event.preventDefault();
+      if (studyStep === 'clue') {
+        const entry = clueDeck[clueIdx];
+        if (!entry) return;
+        if (bridgeState.ratings[entry.topic.id] === rate) delete bridgeState.ratings[entry.topic.id];
+        else bridgeState.ratings[entry.topic.id] = rate;
+        saveBridgeState();
+        resetStudyCopyButtons();
+        renderBridge();
+      } else {
+        document.querySelector('[data-bridge-rate="' + rate + '"]')?.click();
+      }
+    }
+  });
   function resetStudyCopyButtons() {
     const allTopics = getAllBridgeTopics();
     const weakCount = allTopics.filter(t => ['fuzzy', 'review'].includes(bridgeState.ratings[t.id])).length;

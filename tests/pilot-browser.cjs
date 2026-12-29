@@ -165,6 +165,19 @@ async function verifyStudentByocStudio(browser, url) {
       return true;
     }, backupJson);
     assert.equal(restoredOk, true);
+    // 5c. Verify keyboard study shortcuts (Space blank toggle, ArrowRight/ArrowLeft navigation, 1 rating toggle)
+    await page.keyboard.press('Space');
+    assert.equal(await page.locator('#study-blank-toggle').getAttribute('aria-pressed'), 'true');
+    await page.keyboard.press('Space');
+    assert.equal(await page.locator('#study-blank-toggle').getAttribute('aria-pressed'), 'false');
+    await page.keyboard.press('ArrowRight');
+    assert.match(await page.locator('#bridge-card-title').innerText(), /웹 에디터 직접 작성 노트/);
+    await page.keyboard.press('ArrowLeft');
+    assert.match(await page.locator('#bridge-card-title').innerText(), /학생 작성 심부전 테스트 노트/);
+    await page.keyboard.press('1');
+    assert.equal(await page.locator('[data-bridge-rate="known"]').getAttribute('aria-pressed'), 'true');
+    await page.keyboard.press('1');
+    assert.equal(await page.locator('[data-bridge-rate="known"]').getAttribute('aria-pressed'), 'false');
 
     // 6. Verify 3rd-floor Lab simulations (dedicated 305/308/prep room photos + 1-click hand hygiene) & 2-tab Debriefing binder
     await page.locator('[data-nav="home"]').click();
@@ -183,13 +196,27 @@ async function verifyStudentByocStudio(browser, url) {
     await page.locator('#binder-tab-notes').click();
     assert.match(await page.locator('#weak-notes-list').innerText(), /웹 에디터 직접 작성 노트/);
 
-    // 7. Mobile 390x844 layout & zero horizontal overflow across Study, Import Modal, Lab (auto-collapsed 3D), and Debriefing
+    // 7. Mobile 390x844 layout: 1-row 3-step tabs, auto-collapsed bottom tree, zero horizontal overflow
     const mContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mPage = await mContext.newPage();
     await mPage.goto(url);
     await mPage.locator('#bridge-tab-study').click();
-    const studyOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    assert(studyOverflow <= 0, 'Mobile study panel must not overflow horizontally');
+    const mMetrics = await mPage.evaluate(() => {
+      const stepTops = ['#study-step-note', '#study-step-check', '#study-step-clue']
+        .map(sel => Math.round(document.querySelector(sel).getBoundingClientRect().top));
+      return {
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        stepSingleRow: new Set(stepTops).size === 1
+      };
+    });
+    assert(mMetrics.overflow <= 0, 'Mobile study panel must not overflow horizontally');
+    assert(mMetrics.stepSingleRow, 'Mobile 3-step study tabs must fit on 1 single row');
+    assert(await mPage.locator('#study-search-input').isHidden(), 'Bottom duplicate search input must hide on mobile');
+    assert(await mPage.locator('#bridge-pack-tabs').isHidden(), 'Bottom unit tree must auto-collapse on mobile');
+    await mPage.locator('#mobile-tree-toggle').click();
+    assert(await mPage.locator('#bridge-pack-tabs').isVisible(), 'Mobile tree toggle must expand unit tree');
+    await mPage.locator('#mobile-tree-toggle').click();
+    assert(await mPage.locator('#bridge-pack-tabs').isHidden(), 'Mobile tree toggle must collapse unit tree');
     await mPage.locator('#open-import-modal').click();
     const modalOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert(modalOverflow <= 0, 'Mobile import modal must not overflow horizontally');

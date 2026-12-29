@@ -543,7 +543,10 @@
                     <span class="eyebrow">내 전공 정리 목차</span>
                     <h2>단원 · 질환 트리</h2>
                   </div>
-                  <small id="bridge-index-count"></small>
+                  <div class="study-sidebar-meta">
+                    <small id="bridge-index-count"></small>
+                    <button type="button" class="btn text mobile-tree-toggle" id="mobile-tree-toggle" aria-expanded="false" aria-controls="bridge-pack-tabs">목차 펼치기 ▾</button>
+                  </div>
                 </div>
                 <div class="study-search-wrap">
                   <input type="search" id="study-search-input" class="study-search-input" placeholder="내 노트 질환·증상·약물 검색" aria-label="내 노트 질환·증상·약물 검색" autocomplete="off">
@@ -622,9 +625,9 @@
 
                 <div class="study-step-bar">
                   <div class="mode-switch" role="tablist" aria-label="학습 단계">
-                    <button type="button" class="btn" id="study-step-note" role="tab" aria-selected="true">1. 개념 정리 노트</button>
-                    <button type="button" class="btn" id="study-step-check" role="tab" aria-selected="false">2. 임상 적용 확인</button>
-                    <button type="button" class="btn" id="study-step-clue" role="tab" aria-selected="false">3. 단서 플래시카드</button>
+                    <button type="button" class="btn" id="study-step-note" role="tab" aria-selected="true"><span class="step-label-full">1. 개념 정리 노트</span><span class="step-label-short" aria-hidden="true">1. 정리 노트</span></button>
+                    <button type="button" class="btn" id="study-step-check" role="tab" aria-selected="false"><span class="step-label-full">2. 임상 적용 확인</span><span class="step-label-short" aria-hidden="true">2. 문항 확인</span></button>
+                    <button type="button" class="btn" id="study-step-clue" role="tab" aria-selected="false"><span class="step-label-full">3. 단서 플래시카드</span><span class="step-label-short" aria-hidden="true">3. 플래시카드</span></button>
                   </div>
                   <button type="button" class="btn study-blank-btn" id="study-blank-toggle" aria-pressed="false">핵심 용어 가리기</button>
                 </div>
@@ -712,6 +715,7 @@
                   </div>
                   <button type="button" class="btn text" id="bridge-open-shine"></button>
                 </div>
+                <p class="study-kbd-hint" id="study-kbd-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> 이전·다음 · <kbd>Space</kbd> 용어 가리기 / 정답 공개 · <kbd>1</kbd> 이해함 · <kbd>2</kbd> 애매함 · <kbd>3</kbd> 다시 보기</p>
               </div>
               </section>
             </div>
