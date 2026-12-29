@@ -82,6 +82,7 @@ async function verifyStudentByocStudio(browser, url) {
     // 3. Import student's own Markdown note (with custom unit, {{blank terms}}, clues, and Markdown vs compare table)
     await page.locator('#open-import-modal').click();
     assert(await page.locator('#import-modal').isVisible());
+    assert(await page.locator('#copy-gpt-prompt-btn').isVisible(), 'Import modal should include ChatGPT Edu prompt copy button');
     await page.locator('#import-paste-drawer summary').click();
     const sampleStudentMd = [
       '---',

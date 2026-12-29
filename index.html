@@ -865,8 +865,18 @@
         <strong>여기를 클릭하거나 파일을 끌어다 놓으세요</strong>
         <span class="small muted">Markdown(.md · .txt), 엑셀 표(.csv), 또는 전체 백업(.json) 파일 지원</span>
       </label>
+      <div class="byoc-gpt-helper" id="import-gpt-helper">
+        <div class="byoc-gpt-copy">
+          <strong>ChatGPT Edu로 내 필기 5단 변환하기</strong>
+          <p class="small muted">줄글·굿노트·노션 필기나 이미지 슬라이드를 SHINE 표준 양식(<code>{{빈칸}}</code> · <code>vs 비교표</code> · 단서)으로 자동 변환하는 프롬프트입니다. 복사해 ChatGPT Edu에 붙여 넣고 결과를 아래에 넣으세요.</p>
+        </div>
+        <div class="byoc-gpt-actions">
+          <button type="button" class="btn primary" id="copy-gpt-prompt-btn">변환 프롬프트 복사</button>
+          <span class="small byoc-gpt-status" id="gpt-copy-status" role="status"></span>
+        </div>
+      </div>
       <div class="byoc-template-links">
-        <span class="small muted">처음 작성하시나요?</span>
+        <span class="small muted">직접 작성하시나요?</span>
         <button type="button" class="btn text" id="modal-dl-md">표준 마크다운 양식(.md) 받기</button>
         <button type="button" class="btn text" id="modal-dl-csv">엑셀 호환 표 양식(.csv) 받기</button>
       </div>
