@@ -844,8 +844,16 @@
     <div class="byoc-modal-body">
       <div class="byoc-privacy-notice">
         <strong>저작권 · 개인정보 안전 안내</strong>
-        <p>업로드·작성한 내용은 외부 서버로 전송되지 않으며 본인 브라우저(IndexedDB)에만 저장됩니다. 강의 슬라이드 원본 파일이 아닌 <strong>본인이 직접 요약·작성한 학습 노트</strong>를 활용해 주세요.</p>
+        <p>이 화면에서 불러오거나 작성한 노트는 본인 브라우저에 저장됩니다. 본인이 직접 작성한 노트를 활용해 주세요.</p>
       </div>
+      <section class="byoc-chatgpt" aria-labelledby="byoc-chatgpt-title">
+        <div class="byoc-chatgpt-copy">
+          <h3 id="byoc-chatgpt-title">줄글·굿노트 필기 구조화</h3>
+          <p>학내 ChatGPT에서 필기를 5단 마크다운으로 정리한 뒤, 아래 붙여넣기 또는 파일 업로드로 가져오세요.</p>
+          <p class="muted">ChatGPT에 직접 첨부한 필기는 ChatGPT에서 처리됩니다. 환자·개인 식별정보를 가린 뒤 첨부하세요.</p>
+        </div>
+        <a class="btn" href="https://chatgpt.com/plugins/Plugin_0c77d45658a481c29f96c503b41a4285" target="_blank" rel="noopener noreferrer" aria-label="SHINE 전공노트 열기 (ChatGPT 새 탭)">SHINE 전공노트 열기</a>
+      </section>
       <div class="byoc-import-controls">
         <label class="byoc-field">
           <span>기본 저장 단원 <small class="muted">(파일에 unit 항목이 없을 때)</small></span>
@@ -870,7 +878,7 @@
         <button type="button" class="btn text" id="modal-dl-csv">엑셀 호환 표 양식(.csv) 받기</button>
       </div>
       <details class="byoc-paste-drawer" id="import-paste-drawer">
-        <summary>파일 없이 Notion · Obsidian 마크다운 텍스트 바로 붙여넣기</summary>
+        <summary>파일 없이 마크다운 붙여넣기</summary>
         <div class="byoc-paste-inner">
           <textarea id="import-paste-textarea" rows="6" placeholder="# 질환 이름&#10;## 1. 정상 구조 · 생리&#10;{{핵심용어}}를 중괄호로 감싸면 빈칸 가리기가 자동 적용됩니다."></textarea>
           <button type="button" class="btn" id="import-parse-paste-btn">붙여넣은 내용 미리보기</button>
