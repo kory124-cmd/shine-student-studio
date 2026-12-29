@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="샤인이 간호 실습 안내 메이트">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef4fc"/>
+      <stop offset="100%" stop-color="#dfe9f8"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3e1c8"/>
+      <stop offset="100%" stop-color="#e5caa6"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft academic badge circle -->
+  <circle cx="48" cy="48" r="45" fill="url(#bg)" stroke="#c7d8f2" stroke-width="2.5"/>
+  <!-- Navy scrub collar / shoulders -->
+  <path d="M22 85c3-13 13-19 26-19s23 6 26 19" fill="#0f2342"/>
+  <path d="M39 67l9 9 9-9" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <path d="M25 41c-3-12 0-21 7-22 6-1 11 5 13 12z" fill="url(#fur)" stroke="#5c4632" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M29 36c-1-7 1-11 4-12 3 0 6 4 7 8z" fill="#f7ece0"/>
+  <path d="M71 41c3-12 0-21-7-22-6-1-11 5-13 12z" fill="url(#fur)" stroke="#5c4632" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M67 36c1-7-1-11-4-12-3 0-6 4-7 8z" fill="#f7ece0"/>
+  <!-- Head -->
+  <ellipse cx="48" cy="49" rx="24" ry="20.5" fill="url(#fur)" stroke="#5c4632" stroke-width="2.4"/>
+  <!-- Soft muzzle & warm cheeks -->
+  <ellipse cx="48" cy="56" rx="10" ry="7" fill="#fbf5ec"/>
+  <ellipse cx="33" cy="54" rx="4.2" ry="2.6" fill="#e9a99d" opacity="0.55"/>
+  <ellipse cx="63" cy="54" rx="4.2" ry="2.6" fill="#e9a99d" opacity="0.55"/>
+  <!-- Eyes -->
+  <circle cx="38.5" cy="48" r="2.7" fill="#2c241e"/>
+  <circle cx="37.6" cy="47.1" r="0.9" fill="#ffffff"/>
+  <circle cx="57.5" cy="48" r="2.7" fill="#2c241e"/>
+  <circle cx="56.6" cy="47.1" r="0.9" fill="#ffffff"/>
+  <!-- Nose & gentle smile -->
+  <ellipse cx="48" cy="53" rx="2.4" ry="1.7" fill="#5c4632"/>
+  <path d="M44.2 56.6c1.2 1.8 2.6 2.3 3.8 2.3s2.6-.5 3.8-2.3" fill="none" stroke="#5c4632" stroke-width="2" stroke-linecap="round"/>
+  <!-- Crisp nurse cap with SNU Deep Navy cross -->
+  <path d="M32 32l4-13h24l4 13c-5-2-27-2-32 0z" fill="#ffffff" stroke="#0f2342" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M48 21.5v7M44.5 25h7" stroke="#1d4ed8" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHINE 간호 스튜디오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brand-home">
+        <span class="brand-icon" aria-hidden="true">S</span>
+        <strong>SHINE 간호 스튜디오</strong>
+      </button>
+      <nav class="nav" aria-label="주 메뉴">
+        <button type="button" data-nav="bridge" aria-current="page">로드맵</button>
+        <button type="button" data-nav="home">3층 실습실</button>
+        <button type="button" data-nav="history">디브리핑</button>
+      </nav>
+      <button type="button" class="header-avatar-btn" id="open-avatar-modal" aria-haspopup="dialog" title="내 학생간호사 캐릭터 꾸미기">
+        <span class="header-avatar-thumb" id="header-avatar-thumb" aria-hidden="true"></span>
+        <span class="header-avatar-copy">
+          <strong id="header-avatar-name">내 캐릭터</strong>
+        </span>
+      </button>
+    </div>
+  </header>
+  <div class="shell">
+    <main>
+      <section id="screen-home" data-screen hidden>
+        <header class="screen-header lab-screen-head">
+          <div>
+            <p class="eyebrow">연건캠퍼스 본관(12동)</p>
+            <h1 id="home-title" tabindex="-1">3층 실습실</h1>
+          </div>
+          <div class="screen-actions">
+            <button type="button" class="btn primary" id="featured">첫 활력징후 실습 →</button>
+            <button type="button" class="btn" id="toggle-camera-check" aria-expanded="false">카메라 인식 확인</button>
+          </div>
+        </header>
+
+        <section class="card pad camera-check-card" id="camera-check-section" aria-labelledby="camera-check-heading" hidden>
+          <div class="heading-row">
+            <div>
+              <span class="eyebrow">시작 전 선택 점검</span>
+              <h2 id="camera-check-heading">웹캠 · 손 인식 미리 확인</h2>
+            </div>
+            <button type="button" class="btn text" id="close-camera-check">닫기</button>
+          </div>
+          <p class="small muted">손위생·요골맥박 연습을 시작하기 전에 카메라와 손(검지·중지) 인식이 잘 되는지 미리 확인해 볼 수 있습니다. 영상은 브라우저 안에서만 처리됩니다.</p>
+          <div class="screen-actions">
+            <button type="button" class="btn primary" id="home-cam-on">카메라 켜기</button>
+            <button type="button" class="btn" id="home-cam-off" disabled>카메라 끄기</button>
+          </div>
+          <div class="home-cam-wrap">
+            <div class="home-cam-stage" id="home-cam-stage" hidden>
+              <video id="home-cam-video" muted playsinline></video>
+              <canvas id="home-cam-canvas" width="480" height="360" aria-hidden="true"></canvas>
+            </div>
+            <p class="home-cam-status" id="home-cam-status" role="status">카메라 켜기를 눌러 손 인식을 확인하거나, 카메라 없이 화면 조작만으로 바로 실습할 수 있습니다.</p>
+          </div>
+        </section>
+
+        <section class="home-spaces" aria-labelledby="spaces-heading">
+          <div class="heading-row">
+            <h2 id="spaces-heading">본관(12동) 3층 실습 공간</h2>
+            <div class="space-links">
+              <button type="button" class="btn text" id="toggle-tour-3d" aria-expanded="true">3D 접기</button>
+              <a class="btn text" href="https://my.matterport.com/show/?m=yjnixDtP1V5" target="_blank" rel="noopener noreferrer">공식 VR ↗</a>
+            </div>
+          </div>
+
+          <section class="card tour-card" id="tour-section" aria-labelledby="tour-heading">
+            <div class="tour-header">
+              <div>
+                <h2 id="tour-heading">301호 샤인센터 내부 개념도 (3D)</h2>
+                <p class="small muted tour-sub">드래그로 둘러보거나 방을 선택해 바로 입장할 수 있습니다.</p>
+              </div>
+              <div class="tour-view-switch" role="group" aria-label="보기 전환">
+                <button type="button" class="btn" id="tour-view-walk" aria-pressed="true">내부 시점</button>
+                <button type="button" class="btn" id="tour-view-overview" aria-pressed="false">위에서 보기</button>
+                <button type="button" class="btn" id="close-tour-3d">접기</button>
+              </div>
+            </div>
+            <div class="tour-workspace">
+              <div class="tour-main">
+                <div class="tour-stage" id="tour-stage"></div>
+                <p class="tour-status" id="tour-status" role="status"></p>
+              </div>
+              <aside class="tour-guide-panel" id="tour-footer" aria-live="polite">
+                <div class="tour-subrooms" id="tour-pills" role="group" aria-label="301호 내부 공간"></div>
+                <div class="tour-room-info">
+                  <span class="eyebrow" id="tour-card-badge"></span>
+                  <h3 id="tour-card-title"></h3>
+                  <p class="small muted" id="tour-card-desc"></p>
+                </div>
+                <div class="tour-room-actions" id="tour-card-actions"></div>
+              </aside>
+            </div>
+          </section>
+
+          <div class="space-grid">
+            <button type="button" class="space-card" data-space="shine" id="open-shine-room">
+              <div class="space-card-top">
+                <span class="space-num">301호</span>
+                <span class="space-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v11"/><path d="M21 18v-6a2 2 0 0 0-2-2H7v8"/><path d="M3 14h18"/><circle cx="7" cy="9.5" r="1.8"/></svg>
+                </span>
+              </div>
+              <strong>샤인센터</strong>
+              <small>일반 병실 · 간호준비실 외 4실</small>
+              <span class="space-enter">6실 목록 →</span>
+            </button>
+            <button type="button" class="space-card" data-space="fund" id="fund-room">
+              <div class="space-card-top">
+                <span class="space-num">305호</span>
+                <span class="space-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5v5a4.5 4.5 0 0 0 9 0v-5"/><path d="M9 14v2a4 4 0 0 0 8 0v-3"/><circle cx="17" cy="11" r="2"/><path d="M3 4.5h3M12 4.5h3"/></svg>
+                </span>
+              </div>
+              <strong>기본간호학실습실</strong>
+              <small>침상 안전 · 통증 사정</small>
+              <span class="space-enter">입장하기 →</span>
+            </button>
+            <button type="button" class="space-card" data-space="skills" id="skills-room-2d">
+              <div class="space-card-top">
+                <span class="space-num">308호</span>
+                <span class="space-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg>
+                </span>
+              </div>
+              <strong>Skills Lab</strong>
+              <small>근육·정맥 술기 모형</small>
+              <span class="space-enter">입장하기 →</span>
+            </button>
+            <button type="button" class="space-card" data-space="debrief" id="debrief-room">
+              <div class="space-card-top">
+                <span class="space-num">307호</span>
+                <span class="space-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M7 9h6M7 12h10"/></svg>
+                </span>
+              </div>
+              <strong>디브리핑 강의실</strong>
+              <small>행동 기록 · 성찰</small>
+              <span class="space-enter">기록 보기 →</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card pad" id="shine-rooms-panel" aria-labelledby="shine-rooms-heading" hidden>
+          <div class="heading-row">
+            <h2 id="shine-rooms-heading">301호 샤인센터 · 6개 공간</h2>
+            <button type="button" class="btn text" id="close-shine-rooms">접기</button>
+          </div>
+          <div class="facility-note" id="shine-facility-note"></div>
+          <div id="room-grid" class="room-tiles"></div>
+        </section>
+
+        <section class="card pad lab-curriculum-card" id="lab-curriculum-section" aria-labelledby="lab-curriculum-heading">
+          <div class="heading-row">
+            <div class="lab-curriculum-title-wrap">
+              <span class="eyebrow">학년별 실습 목록</span>
+              <div class="lab-curriculum-title-row">
+                <h2 id="lab-curriculum-heading">실습 목차</h2>
+                <span class="lab-progress-pill" id="lab-progress-pill" hidden></span>
+              </div>
+            </div>
+            <div class="level-switch" id="grade-switch" aria-label="학년 선택"></div>
+          </div>
+          <div id="grade-cases" class="choice-list"></div>
+        </section>
+      </section>
+
+      <section id="screen-room" data-screen hidden>
+        <header class="screen-header"><div><p class="eyebrow" id="room-category"></p><h1 id="room-title" tabindex="-1"></h1></div><button type="button" class="btn" id="room-back">돌아가기</button></header>
+        <div class="narrow-card card">
+          <div class="mini-room" id="room-hero"><h2 id="room-use"></h2><p id="room-description"></p></div>
+          <div class="pad">
+            <div class="facility-note" id="room-official-info" hidden></div>
+            <h2>실습 선택</h2>
+            <div class="choice-list" id="room-cases"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-brief" data-screen hidden>
+        <header class="screen-header"><div><p class="eyebrow" id="brief-room"></p><h1 id="brief-title" tabindex="-1"></h1></div><button type="button" class="btn" id="back-room">돌아가기</button></header>
+        <section class="brief-card card pad brief-stack">
+          <div class="brief-patient-strip">
+            <div class="brief-character-row">
+              <div class="brief-character-portrait" id="brief-character-portrait" aria-hidden="true"></div>
+              <div class="brief-character-meta">
+                <span class="eyebrow" id="brief-role"></span>
+                <dl class="record brief-inline" id="brief-person"></dl>
+              </div>
+            </div>
+            <p id="brief-meta" class="brief-meta"></p>
+          </div>
+          <div class="brief-body-grid">
+            <div class="brief-main-col">
+              <div class="brief-block">
+                <h3>상황 인계</h3>
+                <p id="brief-note" class="brief-note"></p>
+              </div>
+              <div class="brief-block">
+                <h3>실습 목표</h3>
+                <ul class="goal-list" id="brief-goals"></ul>
+              </div>
+            </div>
+            <div class="brief-side-col">
+              <div class="brief-block is-tinted" id="brief-knowledge-wrap" hidden>
+                <h3>왜 이 확인이 필요한가 · 핵심 임상 원리</h3>
+                <div class="knowledge-tags" id="brief-knowledge-tags"></div>
+              </div>
+              <div class="mate-note" id="brief-guideline-note">
+                <img class="mate-avatar is-sm" src="./assets/mascot.svg" width="38" height="38" alt="">
+                <p><strong>샤인이 안내 · 실습지침서 기준</strong> 본 웹 실습은 핵심 흐름과 임상판단 예습용입니다. 최종 세부 절차와 실기평가 기준은 해당 학기 기본간호학 실습지침서 및 담당 교수·조교 안내를 따릅니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="brief-actions">
+            <button type="button" class="btn primary" id="enter-room">연습 모드로 입장 →</button>
+            <button type="button" class="btn" id="enter-selfcheck">바로 자가점검</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="screen-session" data-screen hidden>
+        <header class="screen-header">
+          <div><p class="eyebrow" id="case-room"></p><h1 id="case-title" tabindex="-1"></h1></div>
+          <div class="screen-actions session-header-actions">
+            <div class="mode-switch" id="session-mode-switch" role="group" aria-label="연습 방식 선택">
+              <button type="button" class="btn" id="mode-practice" aria-pressed="true">연습 모드</button>
+              <button type="button" class="btn" id="mode-selfcheck" aria-pressed="false">자가점검</button>
+            </div>
+            <button type="button" class="btn" id="finish">실습 종료 · 디브리핑 →</button>
+          </div>
+        </header>
+        <ol class="session-progress" id="session-progress" aria-label="실습 진행 단계"></ol>
+        <p class="selfcheck-note" id="selfcheck-note" hidden>자가점검 모드입니다. 단계 안내를 숨긴 상태에서 스스로 순서를 떠올려 진행해 보세요. 언제든 연습 모드로 돌아갈 수 있습니다.</p>
+        <div class="session-grid">
+          <div class="room-stack">
+            <section class="card vital-room" id="vital-room" aria-labelledby="vital-room-heading" hidden>
+              <div class="vital-room-header">
+                <h2 id="vital-room-heading">301호 · 일반 병실</h2>
+                <span class="vital-room-badge">가상 배치</span>
+              </div>
+              <nav class="vital-view-tabs" id="vital-view-tabs" aria-label="병실 시점"></nav>
+              <div class="vital-view-stage">
+                <img class="vital-view-image" id="vital-view-image" width="1600" height="900" alt="">
+                <div class="vital-view-hotspots" id="vital-view-hotspots"></div>
+              </div>
+              <div class="vital-view-controls">
+                <h3 id="vital-view-title"></h3>
+                <p class="small muted" id="vital-view-note" role="status"></p>
+                <div class="vital-view-actions" id="vital-view-actions" role="group" aria-label="현재 시점에서 할 수 있는 행동"></div>
+              </div>
+            </section>
+            <section class="card dialogue roleplay-card vn-stage-card" id="roleplay-card" data-widescreen="true" aria-labelledby="dialogue-speaker">
+              <div class="vn-scene" id="view-room" aria-label="가상 실습 장면">
+                <div class="vn-scene-art" id="vn-scene-art" aria-hidden="true"></div>
+                <div class="vn-hud">
+                  <span class="ward-label vn-room-tag" id="ward-label"></span>
+                  <div class="vn-hud-actions">
+                    <button type="button" class="spot vn-hud-btn" data-act="talk" id="spot-talk">환자와 대화</button>
+                    <button type="button" class="spot vn-hud-btn" data-act="monitor">기록 모니터</button>
+                    <button type="button" class="spot vn-hud-btn" data-act="practice">준비대</button>
+                    <button type="button" class="spot vn-hud-btn" data-act="chart">환자 차트</button>
+                  </div>
+                </div>
+              </div>
+              <div class="roleplay-layout vn-dialogue-wrap">
+                <div class="roleplay-actor vn-mini-actor">
+                  <div class="roleplay-portrait" id="patient-portrait" aria-hidden="true"></div>
+                </div>
+                <div class="roleplay-script">
+                  <div class="vn-dialogue-header">
+                    <span class="vn-nameplate" id="dialogue-speaker"></span>
+                    <span class="roleplay-mood" id="patient-mood" data-tone="warn">긴장 · 불편</span>
+                    <span class="dialogue-step" id="dialogue-step" hidden></span>
+                  </div>
+                  <p class="roleplay-cue" id="roleplay-cue"></p>
+                  <div class="nurse-reply" id="nurse-reply" hidden>
+                    <div class="nurse-reply-body">
+                      <span class="nurse-reply-tag" id="nurse-reply-tag">나 · 학생간호사</span>
+                      <p id="nurse-reply-text"></p>
+                    </div>
+                    <span class="nurse-reply-avatar" id="nurse-reply-avatar" aria-hidden="true"></span>
+                  </div>
+                  <div class="patient-bubble">
+                    <p id="patient-line" role="status"></p>
+                  </div>
+                  <p class="dialogue-rationale" id="dialogue-rationale" role="status" hidden></p>
+                  <div class="dialogue-actions">
+                    <button type="button" class="btn" id="check-id"></button>
+                    <button type="button" class="btn primary" id="show-decisions" aria-expanded="false">대응 선택</button>
+                  </div>
+                  <div class="choice-list decisions vn-choices" id="decisions" hidden></div>
+                </div>
+              </div>
+            </section>
+            <section class="card pad case-activity" id="case-activity" aria-labelledby="activity-title" hidden>
+              <div class="heading-row">
+                <h2 id="activity-title"></h2>
+                <span class="activity-badge" id="activity-badge"></span>
+              </div>
+              <p class="small muted" id="activity-intro"></p>
+              <div id="activity-body"></div>
+              <p class="activity-feedback" id="activity-feedback" role="status"></p>
+            </section>
+            <section class="card pad" id="practice" hidden>
+              <div class="heading-row"><h2 tabindex="-1" id="practice-title">준비대 · 손동작 연습</h2><button type="button" class="btn text" id="hide-practice">닫기</button></div>
+              <p id="practice-instructions" class="small muted">검지 끝으로 표식을 가리켜 잠시 유지하거나, 클릭·터치·키보드로 고르세요.</p>
+              <div class="screen-actions practice-camera-controls" id="practice-surfaces" aria-label="연습 화면" hidden>
+                <button type="button" class="btn" id="practice-anatomy" aria-pressed="false">팔 모형</button>
+                <button type="button" class="btn" id="practice-equipment" aria-pressed="false">물품 확인</button>
+              </div>
+              <div class="screen-actions practice-camera-controls" id="practice-camera-bar"><button type="button" class="btn" id="camera-on">카메라 켜기</button><button type="button" class="btn" id="camera-off" disabled>카메라 끄기</button></div>
+              <section id="anatomy-guide" class="anatomy-guide" aria-labelledby="anatomy-title" hidden>
+                <h3 id="anatomy-title"></h3>
+                <div id="pulse-banner" class="pulse-banner" data-state="waiting" hidden>
+                  <ol class="pulse-steps" id="pulse-steps" aria-label="요골맥박 손동작 연습 단계">
+                    <li data-step="waiting">1. 손 보이기</li>
+                    <li data-step="align">2. 손목 맞추기</li>
+                    <li data-step="holding">3. 잠시 유지</li>
+                    <li data-step="complete">4. 맥박 확인</li>
+                  </ol>
+                  <p id="pulse-headline" class="pulse-headline"></p>
+                  <p id="pulse-detail" class="pulse-detail"></p>
+                  <div id="pulse-meter" class="pulse-meter" aria-hidden="true" hidden>
+                    <span id="pulse-meter-fill" class="pulse-meter-fill"></span>
+                  </div>
+                </div>
+                <div class="anatomy-figure" id="anatomy-figure">
+                  <img id="anatomy-image" width="480" height="460" alt="">
+                  <div id="anatomy-points" class="anatomy-points"></div>
+                  <div id="pulse-area" class="pulse-area" aria-hidden="true" hidden></div>
+                  <span id="pulse-readout" class="pulse-readout" hidden></span>
+                  <canvas id="pulse-hand" class="pulse-hand" width="480" height="460" aria-hidden="true" hidden></canvas>
+                </div>
+                <p class="small muted" role="status" id="anatomy-note"></p>
+                <div id="pulse-controls" class="screen-actions" hidden>
+                  <label><input type="checkbox" id="pulse-hint" checked> 손목 위치 안내</label>
+                  <button type="button" class="btn" id="pulse-retry" hidden>다시 연습</button>
+                </div>
+              </section>
+              <div class="hygiene-guide" id="hygiene-guide" hidden>
+                <div class="hygiene-step" aria-live="polite">
+                  <p id="hygiene-step-number" class="eyebrow"></p>
+                  <h3 id="hygiene-step-title"></h3>
+                  <p id="hygiene-step-detail"></p>
+                </div>
+                <button type="button" class="btn primary" id="hygiene-fallback">다음 동작</button>
+              </div>
+              <div class="practice-stage" id="practice-stage">
+                <video id="camera-video" muted playsinline hidden></video>
+                <button type="button" class="target" data-target="0" style="left:24%;top:27%"></button>
+                <button type="button" class="target" data-target="1" style="left:70%;top:46%"></button>
+                <button type="button" class="target" data-target="2" style="left:35%;top:74%"></button>
+                <span id="camera-dot" class="camera-dot" aria-hidden="true" hidden></span>
+              </div>
+              <p class="camera-status" id="camera-status" role="status"></p>
+              <p class="small" id="practice-progress" role="status"></p>
+              <p class="small muted" id="practice-limit">영상은 브라우저에서만 처리됩니다. 화면에서 표식을 고르고, 실제 술기는 학교 모형으로 연습하세요.</p>
+            </section>
+          </div>
+          <section class="card pad session-side-panel">
+            <div class="tool-tabs" aria-label="옆 화면"><button type="button" class="btn" data-tool="chart">차트</button><button type="button" class="btn" data-tool="monitor">모니터</button><button type="button" class="btn" data-tool="log">행동 기록</button><button type="button" class="btn" data-tool="knowledge">임상 원리</button></div>
+            <h2 id="tool-title"></h2><div id="tool-content"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="screen-review" data-screen hidden>
+        <header class="screen-header"><div><p class="eyebrow" id="review-case"></p><h1 tabindex="-1">디브리핑</h1></div><div class="screen-actions"><button type="button" class="btn" id="review-back-history">기록철</button><button type="button" class="btn" id="retry-selfcheck">자가점검으로 도전</button><button type="button" class="btn primary" id="retry">다시 연습</button></div></header>
+
+        <div class="debrief-room" id="review-room-env" data-seat="center">
+          <div class="debrief-room-wall">
+            <button type="button" class="debrief-me-seat" data-open-avatar title="내 캐릭터 꾸미기">
+              <span class="debrief-me-avatar" data-student-avatar aria-hidden="true"></span>
+              <span class="debrief-host-tag is-me" data-debrief-me-name>학생간호사</span>
+              <span class="mini-chair is-me" aria-hidden="true"></span>
+            </button>
+            <div class="debrief-front-screen">
+              <div class="debrief-screen-top">
+                <span class="debrief-screen-dot" aria-hidden="true"></span>
+                <span class="debrief-screen-label">본관 307호 · 전면 스크린</span>
+                <button type="button" class="debrief-seat-badge" id="review-seat-badge" data-cycle-seat title="클릭해서 좌석 바꾸기 (창가 · 앞줄 중앙 · 토론)">앞줄 중앙 착석 ↻</button>
+              </div>
+              <p class="review-summary" id="review-summary" role="status"></p>
+              <p class="debrief-facilitator-line" id="review-seat-line">책상에 앉아 전면 스크린과 오른쪽 행동 기록을 보며 Plus-Delta를 차분히 정리해 보세요.</p>
+            </div>
+            <div class="debrief-across-table" aria-hidden="true">
+              <div class="debrief-host-seat">
+                <img class="debrief-host-avatar" src="./assets/mascot-block.svg" width="60" height="70" alt="">
+                <span class="debrief-host-tag">진행 · 샤인이</span>
+              </div>
+              <div class="debrief-peer-chairs">
+                <span class="mini-chair"></span>
+                <span class="mini-chair"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="debrief-desk-surface">
+            <div class="debrief-desk-bar" aria-hidden="true">
+              <span class="desk-prop is-mat">내 세미나 책상</span>
+              <span class="desk-prop is-pen">볼펜 · 디브리핑 노트</span>
+              <span class="desk-prop is-cup">텀블러</span>
+            </div>
+            <div class="session-grid debrief-desk-grid">
+              <div class="room-stack">
+                <section class="card pad desk-sheet is-clipboard">
+                  <div class="clipboard-clip" aria-hidden="true"></div>
+                  <h2>실습 목표 확인</h2>
+                  <ul class="review-list" id="review-checks"></ul>
+                </section>
+                <section class="card pad desk-sheet is-notepad">
+                  <div class="notepad-rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                  <h2>Plus-Delta 자기성찰 노트</h2>
+                  <p class="small muted" id="reflection-prompt"></p>
+                  <div class="plus-delta-grid">
+                    <div>
+                      <label class="field-label" for="reflection-plus"><strong>Plus · 이번에 잘한 점</strong></label>
+                      <textarea id="reflection-plus" rows="2" placeholder="예: 측정 전 환자가 방금 걸어온 상황을 먼저 확인했다"></textarea>
+                    </div>
+                    <div>
+                      <label class="field-label" for="reflection-delta"><strong>Delta · 다음 대면 실습에서 보완할 점</strong></label>
+                      <textarea id="reflection-delta" rows="2" placeholder="예: 팔 위치 설명과 손목띠 대조를 빠뜨리지 않고 이어가기"></textarea>
+                    </div>
+                  </div>
+                  <p class="small muted" id="reflection-save-status" style="margin:8px 0 0" role="status">입력한 성찰은 디브리핑 기록철에 자동 저장됩니다.</p>
+                </section>
+                <section class="card pad desk-sheet handson-card" id="review-handson" hidden>
+                  <div class="mate-banner">
+                    <img class="mate-avatar is-sm" src="./assets/mascot.svg" width="42" height="42" alt="">
+                    <div>
+                      <span class="eyebrow" id="handson-place"></span>
+                      <h2>다음 대면 실습에서 손으로 확인할 포인트</h2>
+                    </div>
+                  </div>
+                  <ul class="handson-list" id="handson-list"></ul>
+                </section>
+                <section class="card pad desk-sheet knowledge-card" id="review-knowledge" hidden>
+                  <span class="eyebrow">왜 이 확인이 필요한가</span>
+                  <h2>사례 핵심 임상 원리</h2>
+                  <div class="knowledge-list" id="review-knowledge-list"></div>
+                  <p class="small muted knowledge-foot">요약 복사를 누르면 위 임상 원리 키워드가 함께 복사되어 개인 학습 노트에서 이어서 복습할 수 있습니다.</p>
+                  <div class="review-bridge-row" id="review-bridge-row" hidden>
+                    <button type="button" class="btn" id="review-open-bridge">관련 3-1 개념 정리 노트로 이어가기 →</button>
+                  </div>
+                </section>
+              </div>
+              <section class="card pad desk-tablet">
+                <div class="desk-tablet-bezel" aria-hidden="true"><span class="tablet-cam"></span><span>실습 행동 기록 태블릿</span></div>
+                <h2>행동 기록</h2>
+                <ol class="timeline" id="review-log"></ol>
+                <div class="desk-tablet-actions" aria-label="기록 내보내기">
+                  <button type="button" class="btn" id="copy-debrief">이 실습 요약 복사</button>
+                  <button type="button" class="btn" id="download-debrief">.md 파일 저장</button>
+                  <button type="button" class="btn" id="print-debrief">인쇄</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-bridge" data-screen>
+        <header class="screen-header roadmap-screen-head">
+          <div>
+            <h1 tabindex="-1">로드맵</h1>
+          </div>
+          <div class="screen-actions roadmap-head-controls">
+            <div class="mode-switch bridge-view-switch" role="tablist" aria-label="보기 전환">
+              <button type="button" class="btn" id="bridge-tab-roadmap" role="tab" aria-selected="true">4년 학업 로드맵</button>
+              <button type="button" class="btn" id="bridge-tab-study" role="tab" aria-selected="false">개념 정리 · 확인 <span class="tab-count" id="bridge-tab-count">0 / 2</span></button>
+            </div>
+            <button type="button" class="btn" id="home-resume-btn" hidden></button>
+            <button type="button" class="btn text study-reset-link" id="bridge-reset">진도 초기화</button>
+          </div>
+        </header>
+
+        <section class="roadmap-section" id="roadmap-section" aria-label="서울대학교 간호대학 4년 학업 로드맵">
+          <div class="roadmap-top">
+            <div class="roadmap-stage-bar">
+              <span class="roadmap-stage-label">내 현재 위치</span>
+              <div class="stage-picker" id="roadmap-stage-picker" role="group" aria-label="내 현재 학기 선택"></div>
+            </div>
+            <div class="roadmap-legend" aria-label="로드맵 표시 범례">
+              <span class="legend-chip is-selected">선택</span>
+              <span class="legend-chip is-prereq">선수 과목</span>
+              <span class="legend-chip is-next">후속 연결</span>
+              <span class="legend-sep" aria-hidden="true"></span>
+              <span class="legend-dot-item"><span class="course-avail-dot" aria-hidden="true"></span>개념 정리</span>
+              <span class="legend-dot-item"><span class="course-avail-dot" data-avail="practice" aria-hidden="true"></span>가상실습</span>
+            </div>
+          </div>
+
+          <div class="roadmap-guide-box" id="roadmap-guide-box" aria-live="polite">
+            <div class="block-guide-figure is-roadmap" aria-hidden="true">
+              <img class="block-avatar" id="roadmap-block-avatar" src="./assets/mascot-block.svg" width="84" height="98" alt="">
+            </div>
+            <div class="guide-bubble">
+              <div class="guide-bubble-head">
+                <span class="eyebrow" id="roadmap-guide-badge">샤인이 안내</span>
+              </div>
+              <p class="guide-speech" id="roadmap-guide-speech"></p>
+              <div class="guide-links" id="roadmap-guide-links" hidden></div>
+              <div class="screen-actions" id="roadmap-guide-actions"></div>
+            </div>
+          </div>
+
+          <div class="roadmap-grid" id="roadmap-grid"></div>
+          <p class="small muted roadmap-foot">관악(1·2학년) ↔ 연건(실습·3·4학년 · 2029년 관악 통합 이전 예정) · 학번별 세부 편성과 이수 기준은 서울대학교 간호대학 공식 교과과정 안내(nursing.snu.ac.kr)를 따릅니다.</p>
+        </section>
+
+        <div id="study-panel" hidden>
+          <section class="card byoc-toolbar" aria-label="내 정리본 업로드 및 작성">
+            <div class="byoc-toolbar-copy">
+              <strong>내 정리본 학습 스튜디오</strong>
+              <span class="small muted">업로드·작성한 노트는 외부 서버로 전송되지 않으며 이 기기(IndexedDB)에만 저장됩니다.</span>
+            </div>
+            <div class="byoc-toolbar-actions">
+              <button type="button" class="btn primary" id="open-import-modal">내 정리본 업로드 (.md · .csv)</button>
+              <button type="button" class="btn" id="open-editor-modal">+ 직접 작성</button>
+              <button type="button" class="btn" id="download-md-template">표준 양식 (.md)</button>
+              <button type="button" class="btn" id="export-json-backup">전체 백업 (.json)</button>
+            </div>
+          </section>
+
+          <div class="study-workspace">
+            <aside class="bridge-side">
+              <section class="card study-sidebar-card">
+                <div class="study-sidebar-head">
+                  <div>
+                    <span class="eyebrow">내 전공 정리 목차</span>
+                    <h2>단원 · 질환 트리</h2>
+                  </div>
+                  <small id="bridge-index-count"></small>
+                </div>
+                <div class="study-search-wrap">
+                  <input type="search" id="study-search-input" class="study-search-input" placeholder="내 노트 질환·증상·약물 검색" aria-label="내 노트 질환·증상·약물 검색" autocomplete="off">
+                  <button type="button" id="study-search-clear" class="study-search-clear" hidden aria-label="검색 지우기">✕</button>
+                </div>
+                <div class="study-search-results" id="study-search-results" hidden></div>
+                <div class="study-unit-tree" id="bridge-pack-tabs" role="tablist" aria-label="전공 단원 선택"></div>
+                <div id="study-tree-stash" hidden>
+                  <div class="bridge-filters" id="bridge-track-filters" role="group" aria-label="계통 필터"></div>
+                  <div class="bridge-index-list" id="bridge-index-list"></div>
+                </div>
+              </section>
+              <details class="card study-upcoming-drawer">
+                <summary>
+                  <span>자유 단원 · 백업 안내</span>
+                  <span class="study-upcoming-tag">기기 내 저장</span>
+                </summary>
+                <div class="bridge-upcoming-list" id="bridge-upcoming-list"></div>
+              </details>
+            </aside>
+
+            <div class="study-main-col">
+              <section class="card study-unit-ribbon">
+                <div class="study-ribbon-copy">
+                  <span class="eyebrow" id="bridge-pack-semester"></span>
+                  <h2 id="bridge-pack-title"></h2>
+                  <p class="small muted" id="bridge-pack-syllabus"></p>
+                </div>
+                <div class="study-ribbon-right">
+                  <div class="bridge-progress-box is-ribbon">
+                    <div class="study-ribbon-prog-top">
+                      <strong id="bridge-progress-text">0 / 8 이해함</strong>
+                      <small id="bridge-progress-detail" class="muted"></small>
+                    </div>
+                    <div class="bridge-progress-track" aria-hidden="true">
+                      <span class="bridge-progress-fill" id="bridge-progress-fill"></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card pad bridge-card" id="bridge-card" aria-live="polite">
+              <div class="mobile-topic-bar" id="mobile-topic-bar">
+                <div class="study-search-wrap is-mobile">
+                  <input type="search" id="mobile-search-input" class="study-search-input" placeholder="내 노트 질환·증상·약물 빠른 검색" aria-label="내 노트 질환·증상·약물 빠른 검색" autocomplete="off">
+                  <button type="button" id="mobile-search-clear" class="study-search-clear" hidden aria-label="검색 지우기">✕</button>
+                </div>
+                <div class="study-search-results is-mobile" id="mobile-search-results" hidden></div>
+                <label class="sr-only" for="mobile-topic-select">주제 바로 선택</label>
+                <select id="mobile-topic-select" class="mobile-topic-select" aria-label="주제 바로 선택"></select>
+              </div>
+              <div class="bridge-card-empty" id="bridge-card-empty" hidden>
+                <h3 id="bridge-empty-title">이 단원에 아직 등록된 정리 노트가 없습니다</h3>
+                <p class="small muted" id="bridge-empty-desc">본인이 정리한 마크다운(.md)·표(.csv) 파일을 업로드하거나 웹에서 첫 질환 카드를 직접 작성해 보세요.</p>
+                <div class="screen-actions">
+                  <button type="button" class="btn primary" id="empty-open-import">내 정리본 업로드 (.md · .csv)</button>
+                  <button type="button" class="btn" id="empty-open-editor">+ 직접 작성</button>
+                  <button type="button" class="btn" id="bridge-show-all" hidden>전체 주제 보기</button>
+                  <button type="button" class="btn text" id="empty-restore-samples" hidden>예시 카드 다시 불러오기</button>
+                </div>
+              </div>
+              <div id="bridge-card-active">
+                <div class="bridge-card-meta">
+                  <div class="bridge-card-badges">
+                    <span class="bridge-badge" id="bridge-card-track"></span>
+                    <span class="bridge-state-pill" id="bridge-card-state"></span>
+                  </div>
+                  <div class="bridge-card-tools">
+                    <span class="bridge-counter" id="bridge-card-counter"></span>
+                    <button type="button" class="btn text byoc-card-btn" id="byoc-edit-topic">편집</button>
+                    <button type="button" class="btn text byoc-card-btn is-danger" id="byoc-delete-topic">삭제</button>
+                  </div>
+                </div>
+                <h3 class="bridge-card-title" id="bridge-card-title"></h3>
+                <p class="bridge-next-link" id="bridge-card-next"></p>
+
+                <div class="study-step-bar">
+                  <div class="mode-switch" role="tablist" aria-label="학습 단계">
+                    <button type="button" class="btn" id="study-step-note" role="tab" aria-selected="true">1. 개념 정리 노트</button>
+                    <button type="button" class="btn" id="study-step-check" role="tab" aria-selected="false">2. 임상 적용 확인</button>
+                    <button type="button" class="btn" id="study-step-clue" role="tab" aria-selected="false">3. 단서 플래시카드</button>
+                  </div>
+                  <button type="button" class="btn study-blank-btn" id="study-blank-toggle" aria-pressed="false">핵심 용어 가리기</button>
+                </div>
+
+                <div id="study-note-view">
+                  <div class="study-note-grid" id="study-note-grid"></div>
+                  <section class="study-compare-card" id="study-compare-card" hidden aria-labelledby="study-compare-title">
+                    <div class="study-compare-head">
+                      <div class="study-compare-title-wrap">
+                        <span class="eyebrow">헷갈리는 질환 감별 · vs 비교표</span>
+                        <h4 id="study-compare-title"></h4>
+                      </div>
+                      <div class="study-compare-jumps" id="study-compare-jumps"></div>
+                    </div>
+                    <div class="study-compare-table-wrap">
+                      <table class="study-compare-table" id="study-compare-table"></table>
+                    </div>
+                  </section>
+                  <div class="study-mistake-tip" id="study-mistake-tip">
+                    <img class="mate-avatar is-xs" src="./assets/mascot.svg" width="32" height="32" alt="">
+                    <p><strong>샤인이 단골 실수 체크</strong> <span id="study-mistake-text"></span></p>
+                  </div>
+                  <div class="study-note-cta">
+                    <button type="button" class="btn primary" id="study-go-check">방금 정리한 내용, 임상 문항으로 확인하기 →</button>
+                  </div>
+                </div>
+
+                <div id="study-check-view" hidden>
+                  <p class="bridge-card-prompt" id="bridge-card-prompt"></p>
+                  <div id="bridge-card-body"></div>
+                  <div class="study-back-note-row">
+                    <button type="button" class="btn text" id="study-back-note">← 개념 정리 노트 다시 보기</button>
+                  </div>
+                </div>
+
+                <div id="study-clue-view" hidden>
+                  <div class="clue-toolbar">
+                    <div class="mode-switch clue-scope-switch" role="group" aria-label="플래시카드 범위">
+                      <button type="button" class="btn" id="clue-scope-unit" aria-pressed="true">현재 단원</button>
+                      <button type="button" class="btn" id="clue-scope-all" aria-pressed="false">전체 노트</button>
+                    </div>
+                    <div class="clue-toolbar-right">
+                      <span class="clue-counter" id="clue-counter">카드 1 / 1</span>
+                      <button type="button" class="btn" id="clue-shuffle">순서 섞기</button>
+                    </div>
+                  </div>
+                  <div class="clue-card" id="clue-card">
+                    <div class="clue-card-head">
+                      <span class="eyebrow">임상 단서만 보고 질환·개념 떠올리기</span>
+                      <span class="clue-unit-pill" id="clue-unit-pill"></span>
+                    </div>
+                    <ul class="clue-list" id="clue-list"></ul>
+                    <div class="clue-reveal-bar" id="clue-reveal-bar">
+                      <button type="button" class="btn primary" id="clue-reveal-btn">정답 질환 확인하기</button>
+                    </div>
+                    <div class="clue-answer-box" id="clue-answer-box" hidden>
+                      <span class="eyebrow">정답 질환 · 핵심 1줄</span>
+                      <h4 class="clue-answer-title" id="clue-answer-title"></h4>
+                      <p class="clue-answer-takeaway" id="clue-answer-takeaway"></p>
+                      <div class="clue-answer-actions">
+                        <button type="button" class="btn clue-rate-known" id="clue-rate-known">바로 떠올림 ✓ (이해함)</button>
+                        <button type="button" class="btn clue-rate-review" id="clue-rate-review">헷갈림 · 다시 보기</button>
+                        <button type="button" class="btn text" id="clue-open-note">이 질환 노트 보기 →</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="clue-nav-row">
+                    <button type="button" class="btn" id="clue-prev">← 이전 단서</button>
+                    <button type="button" class="btn primary" id="clue-next">다음 단서 →</button>
+                  </div>
+                </div>
+
+                <div class="bridge-rate-box" id="bridge-rate-box">
+                  <span class="bridge-rate-label">이 주제 정리 상태 <small class="muted">(자동 저장)</small></span>
+                  <div class="bridge-rate-actions" role="group" aria-label="자가 정리 상태">
+                    <button type="button" class="btn bridge-rate-btn" data-bridge-rate="known">이해함</button>
+                    <button type="button" class="btn bridge-rate-btn" data-bridge-rate="fuzzy">애매함</button>
+                    <button type="button" class="btn bridge-rate-btn" data-bridge-rate="review">다시 보기</button>
+                  </div>
+                </div>
+                <div class="bridge-card-foot">
+                  <div class="screen-actions">
+                    <button type="button" class="btn" id="bridge-prev">← 이전 주제</button>
+                    <button type="button" class="btn primary" id="bridge-next">다음 주제 →</button>
+                  </div>
+                  <button type="button" class="btn text" id="bridge-open-shine"></button>
+                </div>
+              </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-history" data-screen hidden>
+        <header class="screen-header"><div><h1 tabindex="-1">디브리핑</h1></div><div class="screen-actions"><button type="button" class="btn text study-reset-link" id="history-clear" hidden>실습 기록 비우기</button></div></header>
+
+        <div class="debrief-room" id="history-room-env" data-seat="center">
+          <div class="debrief-room-wall">
+            <button type="button" class="debrief-me-seat" data-open-avatar title="내 캐릭터 꾸미기">
+              <span class="debrief-me-avatar" data-student-avatar aria-hidden="true"></span>
+              <span class="debrief-host-tag is-me" data-debrief-me-name>학생간호사</span>
+              <span class="mini-chair is-me" aria-hidden="true"></span>
+            </button>
+            <div class="debrief-front-screen">
+              <div class="debrief-screen-top">
+                <span class="debrief-screen-dot" aria-hidden="true"></span>
+                <span class="debrief-screen-label">본관 307호 · 디브리핑 강의실</span>
+                <button type="button" class="debrief-seat-badge" id="history-seat-badge" data-cycle-seat title="클릭해서 좌석 바꾸기 (창가 · 앞줄 중앙 · 토론)">앞줄 중앙 착석 ↻</button>
+              </div>
+              <p class="debrief-screen-title">실습 기록과 다시 볼 개념 노트를 한곳에서 모아 복기하는 공간입니다.</p>
+              <p class="debrief-facilitator-line" id="history-seat-line">책상 위 기록철에서 마친 실습의 Plus-Delta나 취약 개념 오답노트를 바로 확인하고 저장할 수 있습니다.</p>
+            </div>
+            <div class="debrief-across-table" aria-hidden="true">
+              <div class="debrief-host-seat">
+                <img class="debrief-host-avatar" src="./assets/mascot-block.svg" width="60" height="70" alt="">
+                <span class="debrief-host-tag">진행 · 샤인이</span>
+              </div>
+              <div class="debrief-peer-chairs">
+                <span class="mini-chair"></span>
+                <span class="mini-chair"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="debrief-desk-surface">
+            <div class="debrief-desk-bar" aria-hidden="true">
+              <span class="desk-prop is-mat">내 세미나 책상 · 기록철</span>
+              <span class="desk-prop is-pen">Plus-Delta · 오답노트</span>
+              <span class="desk-prop is-cup">텀블러</span>
+            </div>
+            <div class="card pad desk-sheet is-binder">
+              <div class="binder-head">
+                <div class="mode-switch binder-tab-switch" role="tablist" aria-label="기록철 보기 선택">
+                  <button type="button" class="btn" id="binder-tab-practice" role="tab" aria-selected="true">실습 기록 <span class="tab-count" id="binder-practice-count">0</span></button>
+                  <button type="button" class="btn" id="binder-tab-notes" role="tab" aria-selected="false">다시 볼 개념 노트 <span class="tab-count" id="binder-notes-count">0</span></button>
+                </div>
+                <div class="binder-export-actions" id="binder-export-actions"></div>
+              </div>
+
+              <div id="binder-pane-practice" role="tabpanel" aria-labelledby="binder-tab-practice">
+                <div id="history-empty-wrap" class="binder-empty">
+                  <p id="history-empty" class="muted">완료한 실습이 아직 없습니다. 3층 실습실에서 사례를 마치면 목표 확인과 Plus-Delta 성찰이 여기에 모입니다.</p>
+                  <button type="button" class="btn primary" id="history-start">첫 활력징후 실습 시작 →</button>
+                </div>
+                <div class="choice-list binder-record-list" id="history-list"></div>
+              </div>
+
+              <div id="binder-pane-notes" role="tabpanel" aria-labelledby="binder-tab-notes" hidden>
+                <div id="weak-notes-empty" class="binder-empty">
+                  <p class="muted">아직 '애매함'이나 '다시 보기'로 표시한 질환이 없습니다. 로드맵 → 개념 정리에서 헷갈리는 질환을 체크하면 여기에 나만의 오답노트로 자동 정리됩니다.</p>
+                  <button type="button" class="btn primary" id="binder-go-study">개념 정리 보러 가기 →</button>
+                </div>
+                <div class="weak-notes-list" id="weak-notes-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>교육용 가상 환경 · 환자와 의무기록은 모두 가상이며, 최종 실기 절차는 기본간호학 실습지침서를 따릅니다.</footer>
+    </main>
+  </div>
+</div>
+<div class="avatar-modal-backdrop" id="avatar-modal" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title" hidden>
+  <div class="avatar-modal-dialog card">
+    <div class="avatar-modal-head">
+      <div>
+        <span class="eyebrow">SHINE 간호 스튜디오 · 나만의 아바타</span>
+        <h2 id="avatar-modal-title">내 캐릭터 만들기</h2>
+      </div>
+      <button type="button" class="btn text" id="avatar-close-btn" aria-label="닫기">닫기 ✕</button>
+    </div>
+    <div class="avatar-modal-body">
+      <div class="avatar-preview-pane">
+        <div class="avatar-id-card">
+          <div class="avatar-id-top">
+            <span>STUDENT NURSE</span>
+            <span id="avatar-preview-stage">2학년</span>
+          </div>
+          <div class="avatar-preview-frame" id="avatar-preview-frame" aria-hidden="true"></div>
+          <strong class="avatar-preview-name" id="avatar-preview-name">학생간호사</strong>
+          <div class="avatar-preview-tags" id="avatar-preview-tags"></div>
+        </div>
+        <div class="avatar-preview-tools">
+          <button type="button" class="btn" id="avatar-random-btn">랜덤 조합</button>
+          <button type="button" class="btn" id="avatar-reset-btn">기본값</button>
+        </div>
+        <p class="small muted avatar-local-note">설정은 이 브라우저에만 저장되며, 실습 상황극과 디브리핑실 좌석에 바로 반영됩니다.</p>
+      </div>
+      <div class="avatar-controls-pane">
+        <div class="avatar-field">
+          <label for="avatar-nickname-input">닉네임 <small class="muted">(최대 10자)</small></label>
+          <input type="text" id="avatar-nickname-input" maxlength="10" placeholder="예: 유진, 샤인간호사" autocomplete="off">
+        </div>
+        <div class="avatar-controls-grid" id="avatar-controls-grid"></div>
+      </div>
+    </div>
+    <div class="avatar-modal-foot">
+      <button type="button" class="btn" id="avatar-cancel-btn">취소</button>
+      <button type="button" class="btn primary" id="avatar-save-btn">저장하고 적용</button>
+    </div>
+  </div>
+</div>
+
+<div class="avatar-modal-backdrop" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title" hidden>
+  <div class="avatar-modal-dialog byoc-modal-dialog card">
+    <div class="avatar-modal-head">
+      <div>
+        <span class="eyebrow">내 정리본 불러오기 · 백업 복원</span>
+        <h2 id="import-modal-title">내 정리본 업로드 (.md · .csv · .json)</h2>
+      </div>
+      <button type="button" class="btn text" id="import-close-btn" aria-label="닫기">닫기 ✕</button>
+    </div>
+    <div class="byoc-modal-body">
+      <div class="byoc-privacy-notice">
+        <strong>저작권 · 개인정보 안전 안내</strong>
+        <p>업로드·작성한 내용은 외부 서버로 전송되지 않으며 본인 브라우저(IndexedDB)에만 저장됩니다. 강의 슬라이드 원본 파일이 아닌 <strong>본인이 직접 요약·작성한 학습 노트</strong>를 활용해 주세요.</p>
+      </div>
+      <div class="byoc-import-controls">
+        <label class="byoc-field">
+          <span>기본 저장 단원 <small class="muted">(파일에 unit 항목이 없을 때)</small></span>
+          <select id="import-unit-select"></select>
+        </label>
+        <label class="byoc-field">
+          <span>중복 제목 처리</span>
+          <select id="import-dup-mode">
+            <option value="overwrite">같은 제목이 있으면 덮어쓰기 (업데이트)</option>
+            <option value="append">새 카드로 별도 추가</option>
+          </select>
+        </label>
+      </div>
+      <label class="byoc-dropzone" id="import-dropzone" for="import-file-input">
+        <input type="file" id="import-file-input" accept=".md,.markdown,.txt,.csv,.json" multiple hidden>
+        <strong>여기를 클릭하거나 파일을 끌어다 놓으세요</strong>
+        <span class="small muted">Markdown(.md · .txt), 엑셀 표(.csv), 또는 전체 백업(.json) 파일 지원</span>
+      </label>
+      <div class="byoc-template-links">
+        <span class="small muted">처음 작성하시나요?</span>
+        <button type="button" class="btn text" id="modal-dl-md">표준 마크다운 양식(.md) 받기</button>
+        <button type="button" class="btn text" id="modal-dl-csv">엑셀 호환 표 양식(.csv) 받기</button>
+      </div>
+      <details class="byoc-paste-drawer" id="import-paste-drawer">
+        <summary>파일 없이 Notion · Obsidian 마크다운 텍스트 바로 붙여넣기</summary>
+        <div class="byoc-paste-inner">
+          <textarea id="import-paste-textarea" rows="6" placeholder="# 질환 이름&#10;## 1. 정상 구조 · 생리&#10;{{핵심용어}}를 중괄호로 감싸면 빈칸 가리기가 자동 적용됩니다."></textarea>
+          <button type="button" class="btn" id="import-parse-paste-btn">붙여넣은 내용 미리보기</button>
+        </div>
+      </details>
+      <div class="byoc-preview-box" id="import-preview-box" hidden>
+        <strong id="import-preview-summary"></strong>
+        <ul class="byoc-preview-list" id="import-preview-list"></ul>
+      </div>
+    </div>
+    <div class="avatar-modal-foot">
+      <button type="button" class="btn" id="import-cancel-btn">취소</button>
+      <button type="button" class="btn primary" id="import-confirm-btn" disabled>이 기기에 저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="avatar-modal-backdrop" id="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title" hidden>
+  <div class="avatar-modal-dialog byoc-modal-dialog card">
+    <div class="avatar-modal-head">
+      <div>
+        <span class="eyebrow">5단 구조화 노트 · 빈칸 · 비교표</span>
+        <h2 id="editor-modal-title">내 질환 · 개념 노트 작성</h2>
+      </div>
+      <button type="button" class="btn text" id="editor-close-btn" aria-label="닫기">닫기 ✕</button>
+    </div>
+    <form class="byoc-modal-body" id="editor-form">
+      <div class="byoc-import-controls">
+        <label class="byoc-field">
+          <span>저장 단원</span>
+          <select id="editor-unit-select"></select>
+        </label>
+        <label class="byoc-field">
+          <span>새 단원 직접 만들기 <small class="muted">(선택 입력)</small></span>
+          <input type="text" id="editor-new-unit" placeholder="예: 3-1 성인간호학 · 심혈관">
+        </label>
+      </div>
+      <div class="byoc-import-controls">
+        <label class="byoc-field">
+          <span>세부 계통 · 태그</span>
+          <input type="text" id="editor-track" placeholder="예: 심혈관, 호흡기, 약리">
+        </label>
+        <label class="byoc-field">
+          <span>연결 과목 · 메모</span>
+          <input type="text" id="editor-nextlink" placeholder="예: 3-1 성인건강간호학1">
+        </label>
+      </div>
+      <label class="byoc-field">
+        <span>질환 · 주제 제목 *</span>
+        <input type="text" id="editor-title" required placeholder="예: 좌심부전 폐울혈과 루프 이뇨제 간호">
+      </label>
+      <div class="byoc-blank-helper-bar">
+        <span class="small muted">팁: 아래 본문에서 가릴 단어를 드래그한 뒤 버튼을 누르거나 <code>{{용어}}</code>로 감싸세요.</span>
+        <button type="button" class="btn" id="editor-wrap-blank">선택 단어 {{빈칸}} 감싸기</button>
+      </div>
+      <div class="byoc-5part-grid">
+        <label class="byoc-field">
+          <span>1. 정상 구조 · 생리</span>
+          <textarea id="editor-normal" rows="2" placeholder="정상 해부·생리 핵심 (슬래시 ' / '로 구분하면 자동 불릿으로 나뉩니다)"></textarea>
+        </label>
+        <label class="byoc-field">
+          <span>2. 질환 · 병태 기전</span>
+          <textarea id="editor-mechanism" rows="2" placeholder="원인 → 병태 변화 → 합병증 흐름"></textarea>
+        </label>
+        <label class="byoc-field">
+          <span>3. 주요 증상 · 사정 단서</span>
+          <textarea id="editor-assessment" rows="2" placeholder="대표 증상, 신체검진 소견, 주요 혈액·영상 검사 수치"></textarea>
+        </label>
+        <label class="byoc-field">
+          <span>4. 치료 · 주요 약물 및 주의</span>
+          <textarea id="editor-treatment" rows="2" placeholder="핵심 치료와 약물 기전·부작용·금기"></textarea>
+        </label>
+        <label class="byoc-field">
+          <span>5. 핵심 간호중재 · 안전 포인트</span>
+          <textarea id="editor-nursing" rows="2" placeholder="우선 간호중재, 체위, 투약 전후 확인, 환자 교육"></textarea>
+        </label>
+      </div>
+      <label class="byoc-field">
+        <span>추가 핵심 용어 <small class="muted">(쉼표 구분 · 본문 {{용어}}는 자동 포함됩니다)</small></span>
+        <input type="text" id="editor-keywords" placeholder="예: 기좌호흡, 루프 이뇨제, 저칼륨혈증">
+      </label>
+      <details class="byoc-paste-drawer" id="editor-extra-drawer">
+        <summary>선택 입력: 단서 플래시카드 · vs 감별 비교표 · 단골 실수 · 자가 확인 Q&amp;A</summary>
+        <div class="byoc-paste-inner">
+          <label class="byoc-field">
+            <span>플래시카드 핵심 단서 <small class="muted">(줄바꿈으로 2~4줄 · 비우면 본문에서 자동 추출)</small></span>
+            <textarea id="editor-clues" rows="3" placeholder="질환명을 가린 채 앞면에 보여 줄 핵심 임상 단서를 한 줄에 하나씩 적어 보세요."></textarea>
+          </label>
+          <div class="byoc-field">
+            <div class="byoc-field-row">
+              <span>헷갈리는 질환 vs 감별 비교표 <small class="muted">(마크다운 표 형식)</small></span>
+              <button type="button" class="btn text" id="editor-insert-table-tpl">표 기본 틀 넣기</button>
+            </div>
+            <textarea id="editor-compare" rows="4" placeholder="| 구분 | 질환 A | 질환 B |&#10;| --- | --- | --- |&#10;| 핵심 기전 | 내용 1 | 내용 2 |"></textarea>
+          </div>
+          <label class="byoc-field">
+            <span>단골 실수 체크 <small class="muted">(1줄 주의점)</small></span>
+            <input type="text" id="editor-mistake" placeholder="시험·실습에서 자주 헷갈리는 포인트">
+          </label>
+          <div class="byoc-import-controls">
+            <label class="byoc-field">
+              <span>자가 확인 질문 (Q)</span>
+              <input type="text" id="editor-prompt" placeholder="스스로 떠올려 볼 핵심 질문">
+            </label>
+            <label class="byoc-field">
+              <span>핵심 1줄 답안 (A)</span>
+              <input type="text" id="editor-takeaway" placeholder="정답 확인 시 보여 줄 1줄 요약">
+            </label>
+          </div>
+        </div>
+      </details>
+      <p class="small" id="editor-error-msg" role="alert" hidden></p>
+    </form>
+    <div class="avatar-modal-foot">
+      <button type="button" class="btn" id="editor-cancel-btn">취소</button>
+      <button type="button" class="btn primary" id="editor-save-btn">노트 저장하기</button>
+    </div>
+  </div>
+</div>
+
+<script defer src="./assets/scenarios.js"></script>
+<script defer src="./assets/ward-views.js"></script>
+<script defer src="./assets/avatar-builder.js"></script>
+<script defer src="./assets/roadmap-template.js"></script>
+<script defer src="./assets/local-db.js"></script>
+<script defer src="./assets/note-importer.js"></script>
+<script defer src="./assets/study-helpers.js"></script>
+<script defer src="./assets/byoc-ui.js"></script>
+<script defer src="./assets/tour3d.js"></script>
+<script defer src="./assets/app.js"></script>
+</body>
+</html>

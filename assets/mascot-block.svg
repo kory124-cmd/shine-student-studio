@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" role="img" aria-label="샤인이 블록 안내 캐릭터">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef5ff"/>
+      <stop offset="100%" stop-color="#dbe8fb"/>
+    </linearGradient>
+    <linearGradient id="coatFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#edf3fb"/>
+    </linearGradient>
+    <linearGradient id="navyBlock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17335c"/>
+      <stop offset="100%" stop-color="#0f2342"/>
+    </linearGradient>
+    <linearGradient id="skinBlock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe5cc"/>
+      <stop offset="100%" stop-color="#f7cfb0"/>
+    </linearGradient>
+    <linearGradient id="hairBlock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3d59"/>
+      <stop offset="100%" stop-color="#19273d"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0f2342" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Soft floor shadow -->
+  <ellipse cx="90" cy="194" rx="46" ry="9" fill="#0f2342" opacity="0.14"/>
+
+  <g filter="url(#softShadow)">
+    <!-- Legs (blocky Roblox-style) -->
+    <g id="legs">
+      <!-- Left leg -->
+      <rect x="63" y="143" width="23" height="40" rx="5" fill="url(#navyBlock)" stroke="#0b1b34" stroke-width="2"/>
+      <rect x="63" y="174" width="23" height="11" rx="4" fill="#ffffff" stroke="#0b1b34" stroke-width="2"/>
+      <rect x="66" y="177" width="17" height="3" rx="1.5" fill="#1d4ed8"/>
+      <!-- Right leg -->
+      <rect x="94" y="143" width="23" height="40" rx="5" fill="url(#navyBlock)" stroke="#0b1b34" stroke-width="2"/>
+      <rect x="94" y="174" width="23" height="11" rx="4" fill="#ffffff" stroke="#0b1b34" stroke-width="2"/>
+      <rect x="97" y="177" width="17" height="3" rx="1.5" fill="#1d4ed8"/>
+    </g>
+
+    <!-- Left arm (holding mini clipboard) -->
+    <g id="left-arm">
+      <rect x="38" y="88" width="20" height="46" rx="6" fill="url(#coatFront)" stroke="#0f2342" stroke-width="2"/>
+      <rect x="38" y="126" width="20" height="14" rx="5" fill="url(#skinBlock)" stroke="#0f2342" stroke-width="2"/>
+      <!-- Mini chart clipboard -->
+      <rect x="26" y="114" width="22" height="28" rx="3.5" fill="#1d4ed8" stroke="#0f2342" stroke-width="1.8"/>
+      <rect x="29" y="119" width="16" height="19" rx="1.5" fill="#ffffff"/>
+      <rect x="33" y="111" width="8" height="5" rx="1.5" fill="#93c5fd" stroke="#0f2342" stroke-width="1.4"/>
+      <line x1="32" y1="125" x2="42" y2="125" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="32" y1="130" x2="40" y2="130" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right arm (raised waving greeting) -->
+    <g id="right-arm" transform="rotate(-26 126 96)">
+      <rect x="122" y="64" width="20" height="44" rx="6" fill="url(#coatFront)" stroke="#0f2342" stroke-width="2"/>
+      <rect x="122" y="54" width="20" height="15" rx="5" fill="url(#skinBlock)" stroke="#0f2342" stroke-width="2"/>
+    </g>
+
+    <!-- Torso (blocky clinical lab coat over SNU Navy scrub) -->
+    <g id="torso">
+      <rect x="59" y="84" width="62" height="63" rx="7" fill="url(#coatFront)" stroke="#0f2342" stroke-width="2.2"/>
+      <!-- Inner SNU navy V-neck scrub -->
+      <polygon points="78,85 102,85 90,115" fill="url(#navyBlock)"/>
+      <!-- Coat lapels -->
+      <path d="M78 85 L71 106 L88 117 L90 115 Z" fill="#e2ecf9" stroke="#0f2342" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M102 85 L109 106 L92 117 L90 115 Z" fill="#e2ecf9" stroke="#0f2342" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Center coat line -->
+      <line x1="90" y1="115" x2="90" y2="146" stroke="#cbd5e1" stroke-width="1.8"/>
+      <!-- Stethoscope draped around blocky collar -->
+      <path d="M72 86 C68 103, 73 116, 82 120" fill="none" stroke="#0f6b63" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M108 86 C112 103, 108 115, 102 121" fill="none" stroke="#0f6b63" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="82" cy="122" r="5" fill="#94a3b8" stroke="#0f2342" stroke-width="1.6"/>
+      <circle cx="82" cy="122" r="2.2" fill="#e2e8f0"/>
+      <!-- SNU Nursing badge on chest pocket -->
+      <rect x="96" y="109" width="18" height="12" rx="2.5" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.4"/>
+      <text x="105" y="118" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="800" fill="#0f2342">SNU</text>
+      <!-- Pocket details -->
+      <rect x="65" y="128" width="18" height="12" rx="2.5" fill="#f8fafd" stroke="#cbd5e1" stroke-width="1.3"/>
+      <rect x="97" y="128" width="18" height="12" rx="2.5" fill="#f8fafd" stroke="#cbd5e1" stroke-width="1.3"/>
+    </g>
+
+    <!-- Neck stud -->
+    <rect x="81" y="76" width="18" height="11" rx="3" fill="#f2c4a0" stroke="#0f2342" stroke-width="1.8"/>
+
+    <!-- Blocky Cylinder/Cube Head (classic blocky avatar feel) -->
+    <g id="head">
+      <rect x="62" y="30" width="56" height="48" rx="13" fill="url(#skinBlock)" stroke="#0f2342" stroke-width="2.2"/>
+      <!-- Top blocky hair cap -->
+      <path d="M62 46 C62 34, 70 28, 90 28 C110 28, 118 34, 118 46 L118 49 C110 42, 100 41, 90 42 C79 43, 70 42, 62 49 Z" fill="url(#hairBlock)" stroke="#0f2342" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Side hair tufts -->
+      <rect x="60" y="42" width="7" height="17" rx="3.5" fill="url(#hairBlock)" stroke="#0f2342" stroke-width="1.6"/>
+      <rect x="113" y="42" width="7" height="17" rx="3.5" fill="url(#hairBlock)" stroke="#0f2342" stroke-width="1.6"/>
+      <!-- Bright friendly eyes -->
+      <circle cx="78" cy="54" r="3.6" fill="#0f2342"/>
+      <circle cx="79.2" cy="52.8" r="1.2" fill="#ffffff"/>
+      <circle cx="102" cy="54" r="3.6" fill="#0f2342"/>
+      <circle cx="103.2" cy="52.8" r="1.2" fill="#ffffff"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="71" cy="60.5" rx="4.2" ry="2.2" fill="#f4978e" opacity="0.5"/>
+      <ellipse cx="109" cy="60.5" rx="4.2" ry="2.2" fill="#f4978e" opacity="0.5"/>
+      <!-- Cheerful smile -->
+      <path d="M82 62.5 Q90 69.5 98 62.5" fill="none" stroke="#0f2342" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Crisp Nursing Cap perched on top -->
+      <path d="M70 30 L75 13 L105 13 L110 30 Z" fill="#ffffff" stroke="#0f2342" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="73" y="25" width="34" height="4" rx="1.5" fill="#1d4ed8"/>
+      <!-- Blue cross emblem -->
+      <rect x="88" y="16" width="4" height="8" rx="1" fill="#1d4ed8"/>
+      <rect x="86" y="18" width="8" height="4" rx="1" fill="#1d4ed8"/>
+    </g>
+  </g>
+</svg>
