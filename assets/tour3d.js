@@ -1022,11 +1022,13 @@
 
     function resize() {
       if (!renderer || !camera) return;
-      const w = Math.max(1, stage.clientWidth);
-      const h = Math.max(1, stage.clientHeight);
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (w < 2 || h < 2) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      if (active) renderer.render(scene, camera);
     }
 
     async function ensureLoaded() {
@@ -1049,6 +1051,9 @@
         bindInput(renderer.domElement);
         resize();
         window.addEventListener('resize', resize);
+        if (typeof ResizeObserver === 'function') {
+          new ResizeObserver(() => resize()).observe(stage);
+        }
         initialized = true;
         if (statusEl) statusEl.textContent = '드래그로 둘러보거나 방을 클릭하세요.';
         if (active) rafId = requestAnimationFrame(animate);

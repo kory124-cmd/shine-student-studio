@@ -162,6 +162,7 @@
     currentScreen = screen;
     if (screen !== 'session' && !cameraOff.disabled) stopCamera();
     if (screen !== 'home' && homeCamStream) stopHomeCamera();
+    for (const section of screens) section.hidden = section.id !== 'screen-' + screen;
     if (screen !== 'home') {
       tour3d?.setActive(false);
     } else {
@@ -169,7 +170,6 @@
       tour3d?.setActive(!el('tour-section').hidden);
       showGrade(grade);
     }
-    for (const section of screens) section.hidden = section.id !== 'screen-' + screen;
     document.querySelectorAll('[data-nav]').forEach(button => {
       const current = button.dataset.nav === screen
         || (button.dataset.nav === 'home' && ['room', 'brief', 'session'].includes(screen))

@@ -283,6 +283,7 @@
 
     // Wire buttons & events
     el('open-import-modal')?.addEventListener('click', openImportModal);
+    el('roadmap-open-import')?.addEventListener('click', openImportModal);
     el('empty-open-import')?.addEventListener('click', openImportModal);
     el('import-close-btn')?.addEventListener('click', closeImportModal);
     el('import-cancel-btn')?.addEventListener('click', closeImportModal);

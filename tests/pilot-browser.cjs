@@ -55,8 +55,9 @@ async function verifyStudentByocStudio(browser, url) {
     await page.goto(url);
     assert.doesNotMatch(await page.locator('body').innerText(), /팩|10사례|신경과학|307호 디브리핑|성적이 남지 않는/);
 
-    // 1. Default Roadmap + initial 2 demo sample cards only (cleanroom check)
+    // 1. Default Roadmap + direct upload shortcut + initial 2 demo sample cards only (cleanroom check)
     assert(await page.locator('#screen-bridge').isVisible());
+    assert(await page.locator('#roadmap-open-import').isVisible(), 'Roadmap header should expose direct upload shortcut');
     assert.match(await page.locator('#bridge-tab-count').innerText(), /0 \/ 2/);
 
     await page.locator('#bridge-tab-study').click();
@@ -195,6 +196,24 @@ async function verifyStudentByocStudio(browser, url) {
     assert.match(await page.locator('#binder-notes-count').innerText(), /^1$/);
     await page.locator('#binder-tab-notes').click();
     assert.match(await page.locator('#weak-notes-list').innerText(), /웹 에디터 직접 작성 노트/);
+
+    // 6b. Return from Debriefing back to 3층 실습실 and verify 3D stage/canvas is never stuck at 1x1
+    await page.locator('[data-nav="home"]').click();
+    assert(await page.locator('#tour-section').isVisible());
+    const stageSize = await page.evaluate(() => {
+      const st = document.querySelector('#tour-stage');
+      const cv = st?.querySelector('canvas');
+      return {
+        sw: st?.clientWidth || 0,
+        sh: st?.clientHeight || 0,
+        cw: cv ? cv.width : null,
+        ch: cv ? cv.height : null
+      };
+    });
+    assert(stageSize.sw > 200 && stageSize.sh > 150, '3D stage must have full dimensions on return');
+    if (stageSize.cw !== null) {
+      assert(stageSize.cw > 100 && stageSize.ch > 100, '3D WebGL canvas must not collapse to 1x1 on return');
+    }
 
     // 7. Mobile 390x844 layout: 1-row 3-step tabs, auto-collapsed bottom tree, zero horizontal overflow
     const mContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
