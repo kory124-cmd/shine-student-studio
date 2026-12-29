@@ -848,9 +848,11 @@
       </div>
       <section class="byoc-chatgpt" aria-labelledby="byoc-chatgpt-title">
         <div class="byoc-chatgpt-copy">
-          <h3 id="byoc-chatgpt-title">줄글·굿노트 필기 구조화</h3>
-          <p>학내 ChatGPT에서 필기를 5단 마크다운으로 정리한 뒤, 아래 붙여넣기 또는 파일 업로드로 가져오세요.</p>
-          <p class="muted">ChatGPT에 직접 첨부한 필기는 ChatGPT에서 처리됩니다. 환자·개인 식별정보를 가린 뒤 첨부하세요.</p>
+          <h3 id="byoc-chatgpt-title">1. ChatGPT에서 원본 필기 정리</h3>
+          <p><strong>문서:</strong> PDF(.pdf), PowerPoint(.pptx), Word(.docx), 텍스트(.txt), Markdown(.md)</p>
+          <p><strong>이미지:</strong> 굿노트·손글씨 캡처(.png, .jpg, .jpeg). 줄글은 채팅에 바로 붙여넣을 수 있어요.</p>
+          <p>스캔 PDF나 PPT 안의 손글씨가 빠지면 해당 페이지를 이미지로 첨부하세요.</p>
+          <p class="muted">원본은 ChatGPT에 직접 첨부하세요. 환자·개인 식별정보는 첨부 전에 가려 주세요.</p>
         </div>
         <a class="btn" href="https://chatgpt.com/plugins/Plugin_0c77d45658a481c29f96c503b41a4285" target="_blank" rel="noopener noreferrer" aria-label="SHINE 전공노트 열기 (ChatGPT 새 탭)">SHINE 전공노트 열기</a>
       </section>
@@ -869,8 +871,10 @@
       </div>
       <label class="byoc-dropzone" id="import-dropzone" for="import-file-input">
         <input type="file" id="import-file-input" accept=".md,.markdown,.txt,.csv,.json" multiple hidden>
-        <strong>여기를 클릭하거나 파일을 끌어다 놓으세요</strong>
-        <span class="small muted">Markdown(.md · .txt), 엑셀 표(.csv), 또는 전체 백업(.json) 파일 지원</span>
+        <strong>2. 학생 스튜디오로 정리한 노트 가져오기</strong>
+        <span>파일을 선택하거나 여기에 끌어다 놓으세요.</span>
+        <span class="small muted">변환 결과: .md · .markdown · .txt / 표: .csv / SHINE 백업: .json</span>
+        <span class="small muted">파일이 없으면 아래에서 마크다운을 붙여넣으세요.</span>
       </label>
       <div class="byoc-template-links">
         <span class="small muted">처음 작성하시나요?</span>
