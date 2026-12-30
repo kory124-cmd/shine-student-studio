@@ -1380,6 +1380,11 @@ body.is-modal-open { overflow: hidden; }
 .byoc-privacy-notice { padding: 11px 14px; border-radius: 11px; background: #eef4ff; border: 1px solid #bfd3f7; display: grid; gap: 3px; }
 .byoc-privacy-notice strong { font-size: 12.5px; color: #153e8a; }
 .byoc-privacy-notice p { margin: 0; font-size: 12.5px; color: #1e3a8a; line-height: 1.55; word-break: keep-all; }
+.byoc-chatgpt { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 14px; border: 1px solid #dce5f2; border-radius: 11px; background: #fbfcfe; }
+.byoc-chatgpt-copy { display: grid; flex: 1 1 250px; gap: 4px; min-width: 0; }
+.byoc-chatgpt h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+.byoc-chatgpt p { margin: 0; font-size: .875rem; line-height: 1.5; word-break: keep-all; }
+.byoc-chatgpt .btn { display: inline-flex; align-items: center; min-height: 42px; text-decoration: none; }
 
 .byoc-import-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .byoc-field { display: grid; gap: 5px; min-width: 0; }

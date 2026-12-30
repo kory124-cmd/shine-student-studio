@@ -845,8 +845,18 @@
     <div class="byoc-modal-body">
       <div class="byoc-privacy-notice">
         <strong>저작권 · 개인정보 안전 안내</strong>
-        <p>업로드·작성한 내용은 외부 서버로 전송되지 않으며 본인 브라우저(IndexedDB)에만 저장됩니다. 강의 슬라이드 원본 파일이 아닌 <strong>본인이 직접 요약·작성한 학습 노트</strong>를 활용해 주세요.</p>
+        <p>이 화면에서 불러오거나 작성한 노트는 본인 브라우저에 저장됩니다. 본인이 직접 작성한 노트를 활용해 주세요.</p>
       </div>
+      <section class="byoc-chatgpt" aria-labelledby="byoc-chatgpt-title">
+        <div class="byoc-chatgpt-copy">
+          <h3 id="byoc-chatgpt-title">1. ChatGPT에서 원본 필기 정리</h3>
+          <p><strong>문서:</strong> PDF(.pdf), PowerPoint(.pptx), Word(.docx), 텍스트(.txt), Markdown(.md)</p>
+          <p><strong>이미지:</strong> 굿노트·손글씨 캡처(.png, .jpg, .jpeg). 줄글은 채팅에 바로 붙여넣을 수 있어요.</p>
+          <p>스캔 PDF나 PPT 안의 손글씨가 빠지면 해당 페이지를 이미지로 첨부하세요.</p>
+          <p class="muted">원본은 ChatGPT에 직접 첨부하세요. 환자·개인 식별정보는 첨부 전에 가려 주세요.</p>
+        </div>
+        <a class="btn" href="https://chatgpt.com/plugins/Plugin_0c77d45658a481c29f96c503b41a4285" target="_blank" rel="noopener noreferrer" aria-label="내 필기 정리하기 (ChatGPT 새 탭)">내 필기 정리하기</a>
+      </section>
       <div class="byoc-import-controls">
         <label class="byoc-field">
           <span>기본 저장 단원 <small class="muted">(파일에 unit 항목이 없을 때)</small></span>
@@ -862,8 +872,10 @@
       </div>
       <label class="byoc-dropzone" id="import-dropzone" for="import-file-input">
         <input type="file" id="import-file-input" accept=".md,.markdown,.txt,.csv,.json" multiple hidden>
-        <strong>여기를 클릭하거나 파일을 끌어다 놓으세요</strong>
-        <span class="small muted">Markdown(.md · .txt), 엑셀 표(.csv), 또는 전체 백업(.json) 파일 지원</span>
+        <strong>2. 학생 스튜디오로 정리한 노트 가져오기</strong>
+        <span>파일을 선택하거나 여기에 끌어다 놓으세요.</span>
+        <span class="small muted">변환 결과: .md · .markdown · .txt / 표: .csv / SHINE 백업: .json</span>
+        <span class="small muted">파일이 없으면 아래에서 마크다운을 붙여넣으세요.</span>
       </label>
       <div class="byoc-gpt-helper" id="import-gpt-helper">
         <div class="byoc-gpt-copy">
@@ -881,7 +893,7 @@
         <button type="button" class="btn text" id="modal-dl-csv">엑셀 호환 표 양식(.csv) 받기</button>
       </div>
       <details class="byoc-paste-drawer" id="import-paste-drawer">
-        <summary>파일 없이 Notion · Obsidian 마크다운 텍스트 바로 붙여넣기</summary>
+        <summary>파일 없이 마크다운 붙여넣기</summary>
         <div class="byoc-paste-inner">
           <textarea id="import-paste-textarea" rows="6" placeholder="# 질환 이름&#10;## 1. 정상 구조 · 생리&#10;{{핵심용어}}를 중괄호로 감싸면 빈칸 가리기가 자동 적용됩니다."></textarea>
           <button type="button" class="btn" id="import-parse-paste-btn">붙여넣은 내용 미리보기</button>
